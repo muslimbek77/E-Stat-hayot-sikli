@@ -1,0 +1,267 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>E-Stat hayot sikli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --ink:#14213d; --muted:#5b6478; --line:#d5dbe8; --col:#eef1f8; --brand:#2b59c3;
+  --a:#7c3aed; --a-bg:#f3edff;
+  --t:#2b59c3; --t-bg:#e8eefb;
+  --s:#475569; --s-bg:#eef1f5;
+  --i:#0f8a6a; --i-bg:#e2f5ee;
+  --h:#c2410c; --h-bg:#fdeee4;
+  --st-draft:#64748b; --st-sub:#2b59c3; --st-rev:#b45309; --st-rej:#dc2626; --st-acc:#15803d;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1222; --surface:#121b30; --ink:#e6ebf5; --muted:#9aa5bd; --line:#2a3550; --col:#151f37; --brand:#7aa2ff;
+    --a:#b794ff; --a-bg:#2a1f47;
+    --t:#7aa2ff; --t-bg:#18284d;
+    --s:#a3b1c7; --s-bg:#1d2638;
+    --i:#3fd0a4; --i-bg:#123a30;
+    --h:#ff9a5c; --h-bg:#3d2316;
+    --st-draft:#94a3b8; --st-sub:#7aa2ff; --st-rev:#f5b049; --st-rej:#ff6b6b; --st-acc:#4ade80;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1222; --surface:#121b30; --ink:#e6ebf5; --muted:#9aa5bd; --line:#2a3550; --col:#151f37; --brand:#7aa2ff;
+  --a:#b794ff; --a-bg:#2a1f47;
+  --t:#7aa2ff; --t-bg:#18284d;
+  --s:#a3b1c7; --s-bg:#1d2638;
+  --i:#3fd0a4; --i-bg:#123a30;
+  --h:#ff9a5c; --h-bg:#3d2316;
+  --st-draft:#94a3b8; --st-sub:#7aa2ff; --st-rev:#f5b049; --st-rej:#ff6b6b; --st-acc:#4ade80;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:1400px;margin:0 auto;padding:28px 16px 48px}
+h1{font:700 28px/1.2 "Space Grotesk",sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 18px;max-width:780px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+.key{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.sw{width:14px;height:14px;border-radius:4px;border:2px solid}
+.ln{width:28px;height:0;border-top:2px solid var(--ink)}
+.ln.d{border-top:2px dashed var(--muted)}
+.ln.g{border-top-color:var(--st-acc)}
+.ln.r{border-top-color:var(--st-rej)}
+button{margin-left:auto;font:600 13px Inter,sans-serif;color:var(--brand);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--brand)}
+.map{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow-x:auto;box-shadow:0 6px 24px rgba(20,33,61,.06)}
+.map svg{display:block;width:2400px;height:auto}
+.map.fit svg{width:100%}
+svg text{font-family:Inter,sans-serif;fill:var(--ink)}
+.ph{font:700 15px "Space Grotesk",sans-serif}
+.phn{font:700 12px "Space Grotesk",sans-serif;fill:#fff}
+.lane-l{font:700 15px "Space Grotesk",sans-serif}
+.lane-s{font-size:11px;fill:var(--muted)}
+.nt{font-weight:700;font-size:13px}
+.ns{font-size:11px;fill:var(--muted)}
+.lbl{font-size:11px;font-weight:600;fill:var(--muted);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.lbl.g{fill:var(--st-acc)} .lbl.r{fill:var(--st-rej)}
+.chip{font:500 11px "JetBrains Mono",monospace;fill:#fff}
+.note{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{margin:0 0 6px;font:700 15px "Space Grotesk",sans-serif}
+.card p,.card li{margin:0;color:var(--muted);font-size:14px}
+.card ul{margin:0;padding-left:18px}
+code{font:500 12.5px "JetBrains Mono",monospace;color:var(--ink)}
+</style>
+
+<div class="wrap">
+  <h1>E-Stat hisobot hayot sikli</h1>
+  <p class="lead">Bitta xarita: chapdan o'ngga bosqichlar, yuqoridan pastga rollar. Har bir quti — amal, har bir strelka — keyingi qadam. Yuqori qatorda hisobot holati.</p>
+
+  <div class="bar">
+    <span class="key"><span class="sw" style="border-color:var(--a);background:var(--a-bg)"></span>Admin</span>
+    <span class="key"><span class="sw" style="border-color:var(--t);background:var(--t-bg)"></span>Tashkilot</span>
+    <span class="key"><span class="sw" style="border-color:var(--s);background:var(--s-bg)"></span>Server</span>
+    <span class="key"><span class="sw" style="border-color:var(--i);background:var(--i-bg)"></span>Inspektor</span>
+    <span class="key"><span class="sw" style="border-color:var(--h);background:var(--h-bg)"></span>Bosh inspektor</span>
+    <span class="key"><span class="ln"></span>asosiy oqim</span>
+    <span class="key"><span class="ln d"></span>qaytish / ixtiyoriy</span>
+    <span class="key"><span class="ln g"></span>accept</span>
+    <span class="key"><span class="ln r"></span>reject</span>
+    <button id="fit" type="button">Ekranga moslash</button>
+  </div>
+
+  <div class="map" id="map">
+    <svg id="svg" viewBox="0 0 2400 1072" role="img" aria-label="E-Stat hisobot hayot sikli: rollar va amallar xaritasi">
+      <defs>
+        <marker id="m-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+        <marker id="m-back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker>
+        <marker id="m-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--st-acc)"/></marker>
+        <marker id="m-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--st-rej)"/></marker>
+      </defs>
+      <g id="bg"></g><g id="edges"></g><g id="nodes"></g><g id="labels"></g>
+    </svg>
+  </div>
+
+  <div class="note">
+    <div class="card">
+      <h3>Holatlar</h3>
+      <p><code>draft</code> → <code>submitted</code> → <code>in_review</code> → <code>accepted</code> yoki <code>rejected</code>. Qaytishlar: <code>withdraw</code> (submitted → draft), <code>unassign</code> (in_review → submitted), qayta yuborish (rejected → submitted), <code>reopen</code> (accepted → in_review).</p>
+    </div>
+    <div class="card">
+      <h3>Har bir o'tishda</h3>
+      <p><code>ReportEvent</code> tarixga yoziladi, bildirishnoma ketadi (info · success · danger · warning). Tugmalar faqat <code>allowed_actions</code> bo'yicha ko'rinadi.</p>
+    </div>
+    <div class="card">
+      <h3>Muhokama uchun ochiq</h3>
+      <ul><li>S1: qaysi tashkilot qaysi formani ko'radi?</li><li>S2: hisobot qachon yaratiladi — qo'lda yoki jadval bo'yicha?</li></ul>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const NS = "http://www.w3.org/2000/svg";
+  const W = 2400, X0 = 140, CW = 250;
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const txt = (parent, x, y, s, cls, anchor) => { const t = el("text", {x, y, class: cls, "text-anchor": anchor || "middle"}, parent); t.textContent = s; return t; };
+  const bg = document.getElementById("bg"), E = document.getElementById("edges"), N = document.getElementById("nodes"), L = document.getElementById("labels");
+
+  const lanes = [
+    ["a", "Admin", "forma · foydalanuvchi", 120, 300],
+    ["t", "Tashkilot", "hisobot topshiruvchi", 300, 480],
+    ["s", "Server", "core · auth · gRPC", 480, 660],
+    ["i", "Inspektor", "ko'rib chiquvchi", 660, 840],
+    ["h", "Bosh inspektor", "head", 840, 1000]
+  ];
+  const phases = ["Tayyorlash","Kirish","Yaratish","To'ldirish","Yuborish","Navbat","Ko'rib chiqish","Tuzatish","Qabul"];
+  const status = [null,null,["draft","draft"],["draft","draft"],["submitted","sub"],["submitted → in_review","rev"],["in_review","rev"],["rejected → submitted","rej"],["accepted","acc"]];
+
+  phases.forEach((p, i) => {
+    const x = X0 + CW * i;
+    if (i % 2 === 1) el("rect", {x, y: 0, width: CW, height: 1000, style: "fill:var(--col)"}, bg);
+    el("circle", {cx: x + 26, cy: 34, r: 12, style: "fill:var(--brand)"}, bg);
+    txt(bg, x + 26, 38, String(i), "phn");
+    txt(bg, x + 46, 39, p, "ph", "start");
+    const st = status[i];
+    if (st) {
+      const w = st[0].length * 7 + 22;
+      el("rect", {x: x + 125 - w / 2, y: 70, width: w, height: 24, rx: 12, style: `fill:var(--st-${st[1]})`}, bg);
+      txt(bg, x + 125, 86, st[0], "chip");
+    } else {
+      txt(bg, x + 125, 86, "—", "ns");
+    }
+  });
+  txt(bg, 70, 39, "Bosqich", "lane-s");
+  txt(bg, 70, 86, "Holat", "lane-s");
+
+  lanes.forEach(([k, name, sub, y0, y1]) => {
+    el("line", {x1: 0, y1: y0, x2: W, y2: y0, style: "stroke:var(--line)"}, bg);
+    el("rect", {x: 0, y: y0, width: 6, height: y1 - y0, style: `fill:var(--${k})`}, bg);
+    txt(bg, 20, (y0 + y1) / 2 - 2, name, "lane-l", "start").setAttribute("style", `fill:var(--${k})`);
+    txt(bg, 20, (y0 + y1) / 2 + 16, sub, "lane-s", "start");
+  });
+  el("line", {x1: 0, y1: 1000, x2: W, y2: 1000, style: "stroke:var(--line)"}, bg);
+  el("line", {x1: X0, y1: 0, x2: X0, y2: 1000, style: "stroke:var(--line)"}, bg);
+
+  el("rect", {x: X0 + 10, y: 1014, width: W - X0 - 20, height: 44, rx: 10, style: "fill:var(--s-bg);stroke:var(--s);stroke-dasharray:4 4"}, bg);
+  txt(bg, (W + X0) / 2, 1041, "Har bir o'tishda:  ReportEvent tarixga yoziladi   ·   bildirishnoma yuboriladi (info · success · danger · warning)   ·   so'rov nginx orqali servisga, ichkarida gRPC", "nt");
+
+  // actor, cx, y, title, sub, dashed
+  const nodes = [
+    ["a",265,132,"Forma yaratish","Form → FormVersion"],
+    ["a",265,188,"Tuzilma","bo'lim · ustun g1 · satr 101"],
+    ["a",265,244,"Qoida + jadval","FormRule · FormSchedule"],
+    ["a",515,188,"Foydalanuvchi + rol","tashkilot · scope · SOATO"],
+    ["t",515,318,"Login + TOTP","must_change_password"],
+    ["t",515,410,"Kabinet","role bo'yicha ochiladi"],
+    ["t",765,318,"Forma topish","soha → forma ro'yxati"],
+    ["t",765,410,"Hisobot yaratish","org + forma + yil + davr"],
+    ["t",1015,318,"To'ldirish","IndexedDB qoralama"],
+    ["t",1015,410,"Saqlash","PUT bo'lim · If-Match"],
+    ["t",1265,318,"Tekshirish","validate"],
+    ["t",1265,410,"Yuborish","warning'larni tasdiqlab"],
+    ["t",1515,364,"withdraw","assign bo'lmaguncha",true],
+    ["t",2015,318,"Izohlarni ko'rish","katak · bo'lim izohlari"],
+    ["t",2015,410,"Tuzatib yuborish","attempts + 1"],
+    ["t",2265,364,"Natija + eksport","PDF · XLSX (rejada)"],
+    ["s",265,540,"Qoida kompilyatsiyasi","rules_status"],
+    ["s",515,540,"auth tokenlar","access 15 daq · refresh 7 kun"],
+    ["s",765,498,"3 ta shart","ochiq · dublikat · muddat"],
+    ["s",765,590,"draft yaratildi","ReportEvent yoziladi"],
+    ["s",1015,498,"ETag tekshiruvi","bo'lim versiyasi"],
+    ["s",1015,590,"Javob","200 · 412 · 428 · 422"],
+    ["s",1265,498,"EL qoidalar","error to'xtatadi · warning"],
+    ["s",1265,590,"submitted","ReportSubmission"],
+    ["s",1515,544,"Navbat","scope · SOATO prefix"],
+    ["s",1765,544,"allowed_actions","tugmalar · diff"],
+    ["s",2015,544,"Umumiy navbatga","2-urinish belgisi"],
+    ["s",2265,544,"Analitika + manba","ReportFact · prev_year"],
+    ["i",1515,680,"Navbatni ko'rish","o'z doirasidagi"],
+    ["i",1515,772,"assign","o'ziga oladi"],
+    ["i",1765,680,"Ko'rib chiqish","comment katakka"],
+    ["i",1765,772,"Qaror","accept yoki reject"],
+    ["i",2265,772,"Qabul qilindi","status = accepted"],
+    ["h",1515,870,"assign_other","boshqa inspektorga"],
+    ["h",1765,870,"Hammasini ko'radi","unassign · qayta biriktirish"],
+    ["h",2265,870,"reopen","head yoki admin"]
+  ];
+  nodes.forEach(([k, cx, y, t, s, dashed]) => {
+    el("rect", {x: cx - 98, y, width: 196, height: 44, rx: 9,
+      style: `fill:var(--${k}-bg);stroke:var(--${k});stroke-width:1.6${dashed ? ";stroke-dasharray:5 4" : ""}`}, N);
+    txt(N, cx, y + 18, t, "nt");
+    txt(N, cx, y + 34, s, "ns");
+  });
+
+  // path, kind, label, lx, ly, anchor, labelClass
+  const edges = [
+    ["M265 176V188","main"],
+    ["M265 232V244","main"],
+    ["M265 288V540","main","publish",272,420,"start"],
+    ["M363 562H378V306H652V330H667","main","forma ochiq",520,301],
+    ["M515 232V318","main","login beriladi",522,282,"start"],
+    ["M417 340H400V562H417","main","kirish",394,450,"end"],
+    ["M515 540V454","main","token",522,500,"start"],
+    ["M613 432H640V352H667","main"],
+    ["M765 362V410","main"],
+    ["M765 454V498","main","POST",772,480,"start"],
+    ["M765 542V590","main","✓",772,570,"start"],
+    ["M863 612H878V340H917","main","draft",884,480,"start"],
+    ["M1015 362V410","main"],
+    ["M1015 454V498","main","PUT",1022,480,"start"],
+    ["M1015 542V590","main"],
+    ["M917 612H900V432H917","back"],
+    ["M1113 432H1140V340H1167","main","tayyor",1146,392,"start"],
+    ["M1363 340H1380V520H1363","main","validate",1386,446,"start"],
+    ["M1265 498V454","main","warning",1272,480,"start"],
+    ["M1167 432H1150V612H1167","main","submit",1146,530,"end"],
+    ["M1363 612H1390V566H1417","main"],
+    ["M1417 386H1400V306H1015V318","back","withdraw → draft",1200,301],
+    ["M1515 588V680","main","ko'rinadi",1522,640,"start"],
+    ["M1515 724V772","main"],
+    ["M1515 870V816","back"],
+    ["M1613 794H1640V702H1667","main","in_review",1646,754,"start"],
+    ["M1765 588V680","main","tugmalar",1772,640,"start"],
+    ["M1765 724V772","main"],
+    ["M1720 680V640H1630V566H1613","back","unassign",1675,634],
+    ["M1730 870V816","back"],
+    ["M1863 780H1890V340H1917","bad","reject",1896,700,"start","r"],
+    ["M1863 800H2167","ok","accept",2015,794,"middle","g"],
+    ["M2265 772V588","ok"],
+    ["M2265 544V408","ok","natija",2272,480,"start","g"],
+    ["M2015 362V410","main"],
+    ["M2015 454V544","main","resubmit",2022,500,"start"],
+    ["M1940 544V500H1540V544","main","qayta navbat",1700,494],
+    ["M2265 870V850H1800V816","back","reopen",2040,866]
+  ];
+  const stroke = {main: "var(--ink)", back: "var(--muted)", ok: "var(--st-acc)", bad: "var(--st-rej)"};
+  edges.forEach(([d, kind, label, lx, ly, anchor, lc]) => {
+    el("path", {d, fill: "none", "marker-end": `url(#m-${kind})`,
+      style: `stroke:${stroke[kind]};stroke-width:1.8${kind === "back" ? ";stroke-dasharray:6 5" : ""}`}, E);
+    if (label) txt(L, lx, ly, label, "lbl" + (lc ? " " + lc : ""), anchor || "middle");
+  });
+  txt(L, 872, 524, "✕ rad", "lbl r", "start");
+
+  const map = document.getElementById("map"), btn = document.getElementById("fit");
+  let fit = false;
+  try { fit = localStorage.getItem("estat-fit") === "1"; } catch (e) {}
+  const apply = () => { map.classList.toggle("fit", fit); btn.textContent = fit ? "Asl o'lcham" : "Ekranga moslash"; };
+  apply();
+  btn.addEventListener("click", () => { fit = !fit; apply(); try { localStorage.setItem("estat-fit", fit ? "1" : "0"); } catch (e) {} });
+})();
+</script>
+
+</body></html>
